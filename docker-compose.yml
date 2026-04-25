@@ -1,0 +1,25 @@
+services:
+  vectoraidb:
+    image: williamimoh/actian-vectorai-db:latest
+    container_name: localrx-vectoraidb
+    ports:
+      - "50051:50051"
+    volumes:
+      - vectoraidb_data:/data
+    restart: unless-stopped
+    stop_grace_period: 2m
+
+  backend:
+    build: .
+    container_name: localrx-backend
+    ports:
+      - "8000:8000"
+    environment:
+      VECTORAI_HOST: vectoraidb
+      VECTORAI_PORT: "50051"
+    depends_on:
+      - vectoraidb
+    restart: unless-stopped
+
+volumes:
+  vectoraidb_data:

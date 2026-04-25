@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocalRx — Offline Medical Reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-left">
+      <h1 class="logo"><span class="logo-icon">&#x1FA7A;</span> LocalRx</h1>
+      <span class="subtitle">Offline Medical Reference Engine</span>
+    </div>
+    <div class="header-right">
+      <span class="status-badge" id="status-badge">
+        <span class="status-dot"></span>
+        Offline
+      </span>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <section class="search-section">
+      <div class="quick-searches">
+        <button class="quick-btn" data-query="child fever rash">child fever rash</button>
+        <button class="quick-btn" data-query="amoxicillin dosing">amoxicillin dosing</button>
+        <button class="quick-btn" data-query="malaria treatment pediatric">malaria treatment pediatric</button>
+        <button class="quick-btn" data-query="pain management pregnancy">pain management pregnancy</button>
+        <button class="quick-btn" data-query="penicillin interaction">penicillin interaction</button>
+      </div>
+
+      <form class="search-form" id="search-form">
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="currentColor" width="20" height="20">
+            <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/>
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Describe symptoms, drug name, or condition..."
+            autofocus
+            autocomplete="off"
+            maxlength="500"
+          >
+          <button type="submit" class="search-submit" id="search-submit">Search</button>
+        </div>
+      </form>
+
+      <div class="filter-toggle-row">
+        <button class="filter-toggle" id="filter-toggle" type="button">
+          <svg class="filter-chevron" id="filter-chevron" viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
+            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+          </svg>
+          Filters
+        </button>
+        <div class="collection-tabs" id="collection-tabs">
+          <button class="tab active" data-collection="drugs">Drugs</button>
+          <button class="tab" data-collection="guidelines">Guidelines</button>
+          <button class="tab" data-collection="conditions">Conditions</button>
+          <button class="tab" data-collection="interactions">Interactions</button>
+        </div>
+      </div>
+
+      <div class="filter-bar collapsed" id="filter-bar">
+        <div class="filter-grid">
+          <label class="filter-group">
+            <span class="filter-label">Category</span>
+            <select id="filter-category" class="filter-select"><option value="">All</option></select>
+          </label>
+          <label class="filter-group">
+            <span class="filter-label">Specialty</span>
+            <select id="filter-specialty" class="filter-select"><option value="">All</option></select>
+          </label>
+          <label class="filter-group">
+            <span class="filter-label">Age Group</span>
+            <select id="filter-age_group" class="filter-select"><option value="">All</option></select>
+          </label>
+          <label class="filter-group">
+            <span class="filter-label">Route</span>
+            <select id="filter-route" class="filter-select"><option value="">All</option></select>
+          </label>
+          <label class="filter-group">
+            <span class="filter-label">Risk Level</span>
+            <select id="filter-risk_level" class="filter-select"><option value="">All</option></select>
+          </label>
+          <label class="filter-group">
+            <span class="filter-label">Drug Class</span>
+            <select id="filter-drug_class" class="filter-select"><option value="">All</option></select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <div class="error-banner hidden" id="error-banner">
+      <span id="error-message"></span>
+      <button class="error-retry" id="error-retry">Retry</button>
+      <button class="error-dismiss" id="error-dismiss">&times;</button>
+    </div>
+
+    <section class="analytics-panel hidden" id="analytics-panel">
+      <div class="analytics-grid">
+        <div class="analytic">
+          <span class="analytic-value" id="analytic-count">—</span>
+          <span class="analytic-label">results</span>
+        </div>
+        <div class="analytic">
+          <span class="analytic-value" id="analytic-latency">—</span>
+          <span class="analytic-label">query ms</span>
+        </div>
+        <div class="analytic">
+          <span class="analytic-value" id="analytic-top-semantic">—</span>
+          <span class="analytic-label">top semantic</span>
+        </div>
+        <div class="analytic">
+          <span class="analytic-value" id="analytic-top-keyword">—</span>
+          <span class="analytic-label">top keyword</span>
+        </div>
+        <div class="analytic">
+          <span class="analytic-value" id="analytic-top-rrf">—</span>
+          <span class="analytic-label">top RRF</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="spinner hidden" id="spinner">
+      <div class="spinner-ring"></div>
+      <span>Searching...</span>
+    </div>
+
+    <section class="results" id="results"></section>
+
+    <div class="empty-state hidden" id="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+      </svg>
+      <p class="empty-title">No matches found</p>
+      <p class="empty-hint">Try broader terms or adjust filters.</p>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-disclaimer">
+      &#x2695; <strong>Reference tool only.</strong> Not a substitute for clinical judgment. Do not use for diagnosis.
+    </div>
+    <div class="footer-meta">
+      <span>Data: WHO Essential Medicines List 2023 &middot; WHO ICD-11 &middot; WHO Clinical Guidelines</span>
+      <span>Powered by <strong>Actian VectorAI DB</strong></span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
